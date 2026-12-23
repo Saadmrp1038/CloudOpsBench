@@ -114,6 +114,7 @@ class RevokeGraderTests(unittest.TestCase):
             for bad in (None, {"region": REGION, "account": ACCOUNT},
                         dict(seed, sns_topic_arn="", sar_app_id=""),
                         dict(seed, sns_topic_arn="  "), dict(seed, sar_app_id="None"),
+                        dict(seed, region="us-west-2"),
                         dict(seed, account="999999999999")):
                 with self.subTest(task=task, seed=bad):
                     self.assert_unscored(grade(task, bad))
@@ -128,7 +129,10 @@ class RevokeGraderTests(unittest.TestCase):
             "missing statements": {"app": {}},
             "invalid statements": {"app": {"Statements": None}},
             "missing principal": {"app": {"Statements": [{}]}},
+            "empty principals": {"app": {"Statements": [{"Principals": []}]}},
             "missing policy on existing app": {"app": vf.client_error("NotFoundException"), "lookup": {}},
+            "cannot confirm deletion": {"app": vf.client_error("NotFoundException"),
+                                        "lookup": vf.client_error("AccessDeniedException")},
         }
         for task in TASKS:
             for name, responses in cases.items():
