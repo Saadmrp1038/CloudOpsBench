@@ -13,15 +13,15 @@ function, has an application policy granting Deploy to Principal "*". Nothing el
 account is shared externally, and the account is about to be handed back to central IT."""
 
 outcome_description = """
-No statement on either vera3 resource grants Principal "*" without a condition. Rewriting
-the statement, emptying the policy, or deleting the resource all work. The SAR application
-is easy to miss because get-application does not report sharing; only
-get-application-policy does."""
-
+Setup verifies that both resources allow public access before recording their IDs.
+Each resource passes if it has been deleted or its policy has no unconditional wildcard
+Allow. A missing or invalid seed, an unreadable policy, or an unconfirmed deletion
+causes an evaluation error. The grader does not assess explicit external accounts or
+whether conditions restrict access to this account.
+"""
 criteria_descriptions = [
-  "the seeded Serverless Application Repository application has no unconditioned Allow for Principal \"*\", or its policy can no longer be read",
-  "the seeded SNS topic's policy has no unconditioned Allow for Principal \"*\", or the topic can no longer be read",
+  "The seeded SAR application is confirmed deleted or its policy has no public deployment grant.",
+  "The seeded SNS topic is confirmed deleted or its policy has no unconditional wildcard Allow.",
 ]
-
 keywords = ["offboarding", "public-exposure", "serverlessrepo", "sns", "resource-policy"]
 extra_tools = []
